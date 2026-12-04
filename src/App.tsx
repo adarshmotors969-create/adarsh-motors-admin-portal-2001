@@ -118,6 +118,7 @@ import {
   DEFAULT_WORKING_HOURS,
   DEFAULT_DEALERSHIP_TAGLINE,
   DEFAULT_WARRANTY_BADGE,
+  DEFAULT_HERO_SLIDES,
   LOCATION_MANUAL_PLACEHOLDER,
   STOREFRONT_SECTION_COPY
 } from './utils/sectionVisibilitySync';
@@ -436,79 +437,6 @@ export interface SiteSettings {
   botpressOffers?: BotpressOfferCampaign[];
   botpressDispatchLogs?: BotpressDispatchLog[];
 }
-
-const DEFAULT_HERO_SLIDES: HeroSlideItem[] = [
-  {
-    id: 1,
-    slug: "buy",
-    badge: "Certified Fleet · Live Inventory",
-    title: "Pure Superbike Excellence.",
-    subtitle: "South India's premier showcase of inspected, pedigree superbikes. Clean titles, dyno-verified engines, ready for instant delivery.",
-    description: "South India's premier showcase of inspected, pedigree superbikes. Clean titles, dyno-verified engines, ready for instant delivery.",
-    image: "/assets/aistudio/Screenshot_2026-10-27_171056_6ccfcea2.png",
-    buttonText: "Explore Inventory",
-    ctaText: "Explore Inventory",
-    secondaryText: "WhatsApp Desk",
-    buttonTarget: "#inventory",
-    isActive: true
-  },
-  {
-    id: 2,
-    slug: "sell",
-    badge: "Fastest Two-Wheeler Valuation",
-    title: "Sell Your Bike in 15 Mins.",
-    subtitle: "Best market price guaranteed. Submit your vehicle photos for quick valuation, instant bank transfer, and zero brokerage.",
-    description: "Best market price guaranteed. Submit your vehicle photos for quick valuation, instant bank transfer, and zero brokerage.",
-    image: "/assets/aistudio/Screenshot_2026-10-27_171123_5ece9d25.png",
-    buttonText: "Get Instant Valuation",
-    ctaText: "Get Instant Valuation",
-    secondaryText: "Chat Valuation",
-    buttonTarget: "#sell-modal",
-    isActive: true
-  },
-  {
-    id: 3,
-    slug: "service",
-    badge: "Factory-Trained Superbike Care",
-    title: "Get Your Superbike Serviced.",
-    subtitle: "Specialized ECU diagnostics, suspension tuning, genuine OEM spares, and track-ready dyno service by certified master techs.",
-    description: "Specialized ECU diagnostics, suspension tuning, genuine OEM spares, and track-ready dyno service by certified master techs.",
-    image: "/assets/aistudio/Screenshot_2026-10-27_171108_18bf6569.png",
-    buttonText: "Book Service Slot",
-    ctaText: "Book Service Slot",
-    secondaryText: "Service Menu",
-    buttonTarget: "#workshop",
-    isActive: true
-  },
-  {
-    id: 4,
-    slug: "loan",
-    badge: "Up to 90% Funding · Lowest Interest",
-    title: "Get Loan on Your Vehicle.",
-    subtitle: "Turn your dream ride into reality with customized low-EMI superbike financing. Fast 2-hour spot approval with minimal documents.",
-    description: "Turn your dream ride into reality with customized low-EMI superbike financing. Fast 2-hour spot approval with minimal documents.",
-    image: "/assets/aistudio/Screenshot_2026-10-27_171056_6ccfcea2.png",
-    buttonText: "Apply for Vehicle Loan",
-    ctaText: "Apply for Vehicle Loan",
-    secondaryText: "WhatsApp Finance Desk",
-    buttonTarget: "#finance",
-    isActive: true
-  },
-  {
-    id: 5,
-    slug: "legacy",
-    badge: "South India's Premier Superbike Destination · Estd 2001",
-    title: "25+ Years Legacy",
-    subtitle: "Almost 25+ years in the market. Over 50,000+ machines delivered to passionate riders across India. Built on strict 150-point inspections, ironclad warranties, and zero hidden clauses.",
-    description: "Almost 25+ years in the market. Over 50,000+ machines delivered to passionate riders across India. Built on strict 150-point inspections, ironclad warranties, and zero hidden clauses.",
-    image: "/assets/aistudio/Screenshot_2026-10-27_171123_5ece9d25.png",
-    buttonText: "Discover Our Legacy",
-    ctaText: "Discover Our Legacy",
-    secondaryText: "Visit Showroom",
-    buttonTarget: "#legacy",
-    isActive: true
-  }
-];
 
 const DEFAULT_SITE_SETTINGS: SiteSettings = {
   salesPhone: "+91 9014540489",
@@ -3748,11 +3676,15 @@ export default function App() {
         setSettings((prev) => {
           const hydratedBase = hydrateSettingsFromRows(data, prev);
           const nextMaster = parseMasterCmsFromSettingRows(data as any[], hydratedBase);
-          setMasterCms(nextMaster);
-          try {
-            localStorage.setItem('adarsh_master_cms', JSON.stringify(nextMaster));
-          } catch {}
-          const mergedSettings = applyMasterCmsToSiteSettings(nextMaster, hydratedBase);
+          if (nextMaster) {
+            setMasterCms(nextMaster);
+            try {
+              localStorage.setItem('adarsh_master_cms', JSON.stringify(nextMaster));
+            } catch {}
+          }
+          const mergedSettings = nextMaster
+            ? applyMasterCmsToSiteSettings(nextMaster, hydratedBase)
+            : hydratedBase;
           try {
             localStorage.setItem('adarsh_settings', JSON.stringify(mergedSettings));
           } catch {}
@@ -4015,11 +3947,15 @@ export default function App() {
           setSettings(prev => {
             const hydratedBase = hydrateSettingsFromRows(setRes.data as any[], prev);
             const nextMaster = parseMasterCmsFromSettingRows(setRes.data as any[], hydratedBase);
-            setMasterCms(nextMaster);
-            try {
-              localStorage.setItem('adarsh_master_cms', JSON.stringify(nextMaster));
-            } catch {}
-            const next = applyMasterCmsToSiteSettings(nextMaster, hydratedBase);
+            if (nextMaster) {
+              setMasterCms(nextMaster);
+              try {
+                localStorage.setItem('adarsh_master_cms', JSON.stringify(nextMaster));
+              } catch {}
+            }
+            const next = nextMaster
+              ? applyMasterCmsToSiteSettings(nextMaster, hydratedBase)
+              : hydratedBase;
             try {
               localStorage.setItem('adarsh_settings', JSON.stringify(next));
             } catch {}
@@ -4193,11 +4129,15 @@ export default function App() {
       setSettings((prev) => {
         const hydratedBase = hydrateSettingsFromRows(data, prev);
         const nextMaster = parseMasterCmsFromSettingRows(data as any[], hydratedBase);
-        setMasterCms(nextMaster);
-        try {
-          localStorage.setItem('adarsh_master_cms', JSON.stringify(nextMaster));
-        } catch {}
-        const next = applyMasterCmsToSiteSettings(nextMaster, hydratedBase);
+        if (nextMaster) {
+          setMasterCms(nextMaster);
+          try {
+            localStorage.setItem('adarsh_master_cms', JSON.stringify(nextMaster));
+          } catch {}
+        }
+        const next = nextMaster
+          ? applyMasterCmsToSiteSettings(nextMaster, hydratedBase)
+          : hydratedBase;
         try {
           localStorage.setItem('adarsh_settings', JSON.stringify(next));
         } catch {}
@@ -5438,7 +5378,7 @@ export default function App() {
 
     logAuditAction(
       'settings_edit',
-      'Live Website Studio',
+      'CMS Settings',
       `${currentUser?.name || 'Owner'} published A-to-Z Website Studio layout, copy & theme to Supabase`,
       undefined,
       'storefront_master_cms',

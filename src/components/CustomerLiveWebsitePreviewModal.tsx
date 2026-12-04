@@ -802,7 +802,7 @@ export function CustomerLiveWebsitePreviewModal({
     masterCopy.heroSlides && masterCopy.heroSlides.length > 0
       ? masterCopy.heroSlides
       : settings?.heroSlides || []
-  ).filter((s) => s.isActive !== false);
+  ).filter((s: any) => s.isActive !== false);
   const safeSlideIdx = activeHeroSlides.length > 0 ? activeSlideIdx % activeHeroSlides.length : 0;
   const currentHeroSlide = activeHeroSlides[safeSlideIdx];
 
@@ -1541,7 +1541,7 @@ export function CustomerLiveWebsitePreviewModal({
                 </a>
                 {activeHeroSlides.length > 1 && (
                   <div className="flex items-center justify-center sm:justify-start gap-1.5 sm:ml-2 pt-1 sm:pt-0">
-                    {activeHeroSlides.map((s, idx) => (
+                    {activeHeroSlides.map((s: any, idx: number) => (
                       <button
                         key={s.id || idx}
                         type="button"
@@ -3751,7 +3751,8 @@ export function CustomerLiveWebsitePreviewModal({
             ? settings.botpressOffers
             : DEFAULT_BOTPRESS_OFFERS;
         const bpOffers: BotpressOfferCampaign[] = sourceOffers.filter(
-          (o) => o && o.isActive && (verifiedCustomerPhone ? o.autoSendOnLogin : o.autoSendOnChat)
+          (o: BotpressOfferCampaign) =>
+            o && o.isActive && (verifiedCustomerPhone ? o.autoSendOnLogin : o.autoSendOnChat)
         );
         const shouldShowOffers =
           settings?.botpressEnabled !== false &&
@@ -3951,7 +3952,8 @@ export function CustomerLiveWebsitePreviewModal({
                         ? settings.botpressOffers
                         : DEFAULT_BOTPRESS_OFFERS;
                     const activeChatOffers = sourceOffers.filter(
-                      (o) => o && o.isActive && (o.autoSendOnChat || o.autoSendOnLogin)
+                      (o: BotpressOfferCampaign) =>
+                        o && o.isActive && (o.autoSendOnChat || o.autoSendOnLogin)
                     );
                     if (activeChatOffers.length === 0) {
                       return (
@@ -3960,7 +3962,7 @@ export function CustomerLiveWebsitePreviewModal({
                         </div>
                       );
                     }
-                    return activeChatOffers.map((offer) => (
+                    return activeChatOffers.map((offer: BotpressOfferCampaign) => (
                       <div
                         key={offer.id}
                         className="p-2.5 rounded-xl bg-gradient-to-br from-amber-50/80 to-white border border-amber-200 space-y-1.5"
@@ -4047,7 +4049,9 @@ export function CustomerLiveWebsitePreviewModal({
                         Array.isArray(settings.botpressOffers) && settings.botpressOffers.length > 0
                           ? settings.botpressOffers
                           : DEFAULT_BOTPRESS_OFFERS;
-                      const chatOffers = sourceOffers.filter((o) => o && o.isActive && o.autoSendOnChat);
+                      const chatOffers = sourceOffers.filter(
+                        (o: BotpressOfferCampaign) => o && o.isActive && o.autoSendOnChat
+                      );
                       if (chatOffers.length > 0) {
                         fetch(settings.botpressWebhookUrl, {
                           method: 'POST',
@@ -4058,7 +4062,7 @@ export function CustomerLiveWebsitePreviewModal({
                             bot_id: settings.botpressBotId || '',
                             customer_phone: verifiedCustomerPhone ? `+91${verifiedCustomerPhone}` : 'guest',
                             timestamp: new Date().toISOString(),
-                            offers: chatOffers.map((o) => ({
+                            offers: chatOffers.map((o: BotpressOfferCampaign) => ({
                               festival: o.festivalName,
                               promo_code: o.promoCode,
                               headline: o.headline,

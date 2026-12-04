@@ -21,7 +21,7 @@ import {
   Type,
   Upload,
 } from 'lucide-react';
-import type { SiteSettings, ShowroomLegacyStats } from '../utils/sectionVisibilitySync';
+import type { SiteSettings } from '../utils/sectionVisibilitySync';
 import type { AdBannerItem } from './AdManagerSection';
 import type { AutoNewsItem } from './AutoNewsSection';
 import { compressImageFileToJpeg } from '../utils/imageCompression';
@@ -35,7 +35,10 @@ import {
   createDefaultMasterCms,
   normalizeMasterCms,
 } from '../utils/storefrontMasterCms';
-import { CustomerLiveWebsitePreviewModal } from './CustomerLiveWebsitePreviewModal';
+import {
+  CustomerLiveWebsitePreviewModal,
+  type ShowroomLegacyStats,
+} from './CustomerLiveWebsitePreviewModal';
 
 interface LiveWebsiteStudioSectionProps {
   supabase: SupabaseClient;
@@ -2020,3 +2023,5 @@ const FieldTextarea: React.FC<FieldTextareaProps> = ({ label, value, onChange })
     />
   </div>
 );
+
+export default LiveWebsiteStudioSection;
