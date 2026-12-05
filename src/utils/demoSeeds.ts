@@ -1112,7 +1112,7 @@ export const DEMO_BOOKING_PAYMENTS: BookingPaymentRecord[] = [
         label: 'Delivery Converted',
       },
     ],
-    created_by: 'Pavan Kumar (Owner)',
+    created_by: 'Adarsh Gupta (Owner)',
     created_at: daysAgoIso(9, 4),
     updated_at: daysAgoIso(6, 2),
   },
@@ -1196,7 +1196,7 @@ export const DEMO_BRANCHES = [
 export const DEMO_OWNERS: OwnerAccount[] = [
   {
     id: 'owner_primary',
-    name: 'Pavan Kumar',
+    name: 'Adarsh Gupta',
     phone: '9014540489',
     relation: 'Primary Owner',
     email: 'kannapavan30@gmail.com',
@@ -1293,7 +1293,7 @@ export const DEMO_AUDIT_LOGS: AuditLogItem[] = [
   {
     id: 'demo_log_3',
     timestamp: daysAgoIso(0, 2, 10),
-    staff_name: 'Pavan Kumar (Owner)',
+    staff_name: 'Adarsh Gupta (Owner)',
     staff_phone: '9014540489',
     role: 'owner',
     action_type: 'inventory_add',
@@ -1342,7 +1342,7 @@ export const DEMO_AUDIT_LOGS: AuditLogItem[] = [
   {
     id: 'demo_log_6',
     timestamp: daysAgoIso(2, 1, 40),
-    staff_name: 'Pavan Kumar (Owner)',
+    staff_name: 'Adarsh Gupta (Owner)',
     staff_phone: '9014540489',
     role: 'owner',
     action_type: 'branch_edit',
@@ -1358,7 +1358,7 @@ export const DEMO_AUDIT_LOGS: AuditLogItem[] = [
   {
     id: 'demo_log_7',
     timestamp: daysAgoIso(3, 5),
-    staff_name: 'Pavan Kumar (Owner)',
+    staff_name: 'Adarsh Gupta (Owner)',
     staff_phone: '9014540489',
     role: 'owner',
     action_type: 'settings_edit',
@@ -1373,7 +1373,7 @@ export const DEMO_AUDIT_LOGS: AuditLogItem[] = [
   {
     id: 'demo_log_8',
     timestamp: daysAgoIso(4, 2),
-    staff_name: 'Pavan Kumar (Owner)',
+    staff_name: 'Adarsh Gupta (Owner)',
     staff_phone: '9014540489',
     role: 'owner',
     action_type: 'staff_edit',

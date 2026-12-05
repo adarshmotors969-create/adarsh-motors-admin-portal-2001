@@ -666,7 +666,7 @@ CREATE POLICY "Anon auto_news all" ON public.auto_news FOR ALL USING (true) WITH
 -- STEP 14: SAFE SEEDS (OWNER, CONFIG, LEGACY STATS, CATALOG, SHOWROOMS, ADS)
 -- ----------------------------------------------------------------------------
 INSERT INTO public.staff_users (name, phone, pin, role, permissions, status)
-VALUES ('Kanna Pavan (Owner)', '9014540489', '2026', 'owner', '["leads", "inventory", "accessories", "customers", "sections", "billing", "settings"]'::jsonb, 'Active')
+VALUES ('Adarsh Gupta (Owner)', '9014540489', '2026', 'owner', '["leads", "inventory", "accessories", "customers", "sections", "billing", "settings"]'::jsonb, 'Active')
 ON CONFLICT (phone) DO UPDATE SET
   pin = EXCLUDED.pin,
   role = EXCLUDED.role,
@@ -744,7 +744,7 @@ ON CONFLICT (id) DO NOTHING;
 INSERT INTO public.customers (id, name, mobile, email, alt_phone, address, city, kyc_status, paper_transfer_status, paper_transfer_notes, rto_application_no, rto_office, form_29_30_date, transfer_completion_date, timeline, bike_purchases, service_logs, accessory_purchases, internal_notes)
 VALUES (
   'cust_1',
-  'Kanna Pavan',
+  'Adarsh Gupta',
   '9014540489',
   'kannapavan30@gmail.com',
   '+91 9876543210',

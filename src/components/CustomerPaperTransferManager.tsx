@@ -191,7 +191,7 @@ export const SEED_CUSTOMERS: CustomerRecord[] = [
       {
         id: "tl_5",
         timestamp: "2026-10-24T16:20:00Z",
-        updated_by: "Pavan Kumar (Owner)",
+        updated_by: "Adarsh Gupta (Owner)",
         status: "Completed",
         note: "Digital RC updated on mParivahan. Physical Smart Card handed over to Rajesh Goud at showroom."
       }

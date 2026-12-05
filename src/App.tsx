@@ -815,7 +815,7 @@ const SEED_AUDIT_LOGS: AuditLogItem[] = [
   {
     id: "log_7",
     timestamp: new Date(Date.now() - 360 * 60 * 1000).toISOString(),
-    staff_name: "Pavan Kumar (Owner)",
+    staff_name: "Adarsh Gupta (Owner)",
     staff_phone: "9014540489",
     role: "owner",
     action_type: "settings_edit",
@@ -1130,7 +1130,7 @@ const SEED_BRANCHES: BranchItem[] = [
 const SEED_OWNERS: OwnerAccount[] = [
   {
     id: 'owner_primary',
-    name: 'Pavan Kumar',
+    name: 'Adarsh Gupta',
     phone: OWNER_PHONE,
     relation: 'Primary Owner',
     email: 'kannapavan30@gmail.com',
@@ -1279,7 +1279,12 @@ export default function App() {
   const [currentUser, setCurrentUser] = useState<UserSession | null>(() => {
     try {
       const saved = sessionStorage.getItem('adarsh_session');
-      return saved ? JSON.parse(saved) : null;
+      if (!saved) return null;
+      const parsed = JSON.parse(saved);
+      if (parsed && parsed.role === 'owner' && (parsed.name === 'Pavan Kumar' || parsed.name === 'Kanna Pavan')) {
+        return { ...parsed, name: 'Adarsh Gupta' };
+      }
+      return parsed;
     } catch {
       return null;
     }
@@ -1802,11 +1807,15 @@ export default function App() {
 
   const [ownerAccounts, setOwnerAccounts] = useState<OwnerAccount[]>(() => {
     try {
+      const normalizeOwnerName = (o: OwnerAccount): OwnerAccount =>
+        o && (o.name === 'Pavan Kumar' || o.name === 'Kanna Pavan')
+          ? { ...o, name: 'Adarsh Gupta' }
+          : o;
       const saved = localStorage.getItem('adarsh_owners');
       if (saved) {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed) && parsed.length > 0) {
-          return mergeWithDemoSeeds('owners', parsed, DEMO_OWNERS, undefined, (o) => normalizePhone10(o.phone));
+          return mergeWithDemoSeeds('owners', parsed.map(normalizeOwnerName), DEMO_OWNERS, undefined, (o) => normalizePhone10(o.phone));
         }
       }
       return mergeWithDemoSeeds('owners', [], DEMO_OWNERS, undefined, (o) => normalizePhone10(o.phone));
@@ -3048,7 +3057,7 @@ export default function App() {
     const newEntry: AuditLogItem = {
       id: 'log_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6),
       timestamp: new Date().toISOString(),
-      staff_name: currentUser ? currentUser.name : 'Pavan Kumar (Owner)',
+      staff_name: currentUser ? currentUser.name : 'Adarsh Gupta (Owner)',
       staff_phone: currentUser ? currentUser.phone : '9014540489',
       role: currentUser ? currentUser.role : 'owner',
       action_type,
@@ -3919,8 +3928,13 @@ export default function App() {
                 ? JSON.parse(ownerRow.value)
                 : ownerRow.value;
             if (Array.isArray(parsedOwners) && parsedOwners.length > 0) {
+              const normalizedOwners = parsedOwners.map((o: any) =>
+                o && (o.name === 'Pavan Kumar' || o.name === 'Kanna Pavan')
+                  ? { ...o, name: 'Adarsh Gupta' }
+                  : o
+              );
               setOwnerAccounts(
-                mergeWithDemoSeeds('owners', parsedOwners, DEMO_OWNERS, undefined, (o) => normalizePhone10(o.phone))
+                mergeWithDemoSeeds('owners', normalizedOwners, DEMO_OWNERS, undefined, (o) => normalizePhone10(o.phone))
               );
             }
           }
@@ -4257,7 +4271,7 @@ export default function App() {
       };
     } else if (rawP === OWNER_PHONE && ownerAccounts.every((o) => !o.isPrimary || cleanPhone(o.phone) === OWNER_PHONE)) {
       targetAccount = {
-        name: 'Pavan Kumar',
+        name: 'Adarsh Gupta',
         phone: OWNER_PHONE,
         role: 'owner',
         permissions: ['all'],
@@ -4412,7 +4426,7 @@ export default function App() {
           permissions: ['all'],
         };
       } else if (verifyRes.phone10 === OWNER_PHONE) {
-        account = { name: 'Pavan Kumar', phone: OWNER_PHONE, role: 'owner', permissions: ['all'] };
+        account = { name: 'Adarsh Gupta', phone: OWNER_PHONE, role: 'owner', permissions: ['all'] };
       } else {
         const localWorker = staff.find((s) => cleanPhone(s.phone) === verifyRes.phone10);
         if (localWorker) {
@@ -8462,11 +8476,11 @@ export default function App() {
                         },
                         {
                           title: 'Owner VIP Concierge',
-                          subtitle: 'Direct escalation Call + WhatsApp (Pavan Kumar)',
+                          subtitle: 'Direct escalation Call + WhatsApp (Adarsh Gupta)',
                           field: 'ownerPhone' as const,
                           toggleKey: null,
                           placeholder: '+91 9014540489',
-                          waIntro: 'Hello Pavan Kumar (Adarsh Motors VIP Concierge), I need direct assistance.',
+                          waIntro: 'Hello Adarsh Gupta (Adarsh Motors VIP Concierge), I need direct assistance.',
                           accent: 'border-slate-200 hover:border-amber-200',
                           iconBg: 'bg-amber-50 text-amber-800 border-amber-200',
                           Icon: Crown,

@@ -3559,7 +3559,7 @@ export function CustomerLiveWebsitePreviewModal({
                   <a
                     href={buildWhatsAppUrl(
                       ownerPhone,
-                      'Hello Pavan Kumar (Adarsh Motors VIP Concierge), I need direct assistance.'
+                      'Hello Adarsh Gupta (Adarsh Motors VIP Concierge), I need direct assistance.'
                     )}
                     target="_blank"
                     rel="noreferrer"

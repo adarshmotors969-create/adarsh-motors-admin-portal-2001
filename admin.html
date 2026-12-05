@@ -334,7 +334,7 @@
               OP
             </div>
             <div class="min-w-0">
-              <div id="userNameDisplay" class="text-sm font-semibold text-white truncate">Pavan Kumar</div>
+              <div id="userNameDisplay" class="text-sm font-semibold text-white truncate">Adarsh Gupta</div>
               <div id="userRoleBadge" class="text-[11px] font-medium text-racing-400 truncate">Owner / Super Admin</div>
             </div>
           </div>
@@ -1689,7 +1689,7 @@
           <div class="w-8 h-8 rounded-xl bg-racing-600 flex items-center justify-center text-white font-black text-xs">AM</div>
           <div>
             <h3 class="text-sm font-bold text-white">Dealership Navigation</h3>
-            <p class="text-[10px] text-slate-400" id="mobileMenuUserSubtitle">Pavan Kumar · Dealership Owner</p>
+            <p class="text-[10px] text-slate-400" id="mobileMenuUserSubtitle">Adarsh Gupta · Dealership Owner</p>
           </div>
         </div>
         <button onclick="closeModal('mobileMenuModal')" class="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-obsidian-850">
@@ -2515,7 +2515,7 @@
         <div class="pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-[11px] text-slate-400">
           <div>
             <div>Authorized Signatory: <strong>Adarsh Motors Dealership Pvt Ltd</strong></div>
-            <div>Prepared for: <strong>Pavan Kumar (Managing Director & Owner)</strong></div>
+            <div>Prepared for: <strong>Adarsh Gupta (Managing Director & Owner)</strong></div>
           </div>
           <div class="text-left sm:text-right">
             <div>Verification Timestamp: <span class="font-mono text-slate-300" id="printPnlTimestamp">2026-10-31 06:30 IST</span></div>
@@ -3047,7 +3047,7 @@ CREATE POLICY "Allow public anon access for staff_users" ON staff_users FOR ALL 
       // 1. Check Owner Login First
       if (phone === OWNER_PHONE && OWNER_PINS.includes(pin)) {
         completeLogin({
-          name: "Pavan Kumar",
+          name: "Adarsh Gupta",
           phone: OWNER_PHONE,
           role: "owner",
           permissions: ["all"]
@@ -3333,7 +3333,7 @@ CREATE POLICY "Allow public anon access for staff_users" ON staff_users FOR ALL 
       const subtitle = document.getElementById('mobileMenuUserSubtitle');
       if (subtitle) {
         subtitle.textContent = isOwner 
-          ? `${currentUser.name || 'Pavan Kumar'} · Dealership Owner` 
+          ? `${currentUser.name || 'Adarsh Gupta'} · Dealership Owner` 
           : `${currentUser.name || 'Staff Member'} · Dealership Staff`;
       }
 
